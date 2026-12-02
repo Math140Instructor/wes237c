@@ -255,17 +255,97 @@ class BNN_MNIST:
             for x in range(len(w3)):
                 file1.writelines(str(w3[x])+",")
 
-    def hlscode(self):
-        """This is a reference implementation for HLS.
-        Intentionally, left empty so that students implement the HLS ref design.
+    
+    def hlscode(self, num_samples=10):
 
-        :return:
-        """
+        # Load MNIST dataset
+        mnist = np.load(
+            "dataset/mnist_test_data_original.npy",
+            allow_pickle=True
+        ).item()
 
-        print("Done")
+        X = mnist["data"].reshape(10000, 784)
+        X = X[:num_samples]
+
+        # Pack bipolar values into 32-bit integers
+        def pack_rows(A):
+            padding = (-A.shape[1]) % 32
+
+            A = np.pad(
+                A,
+                ((0, 0), (0, padding)),
+                constant_values=1
+            )
+
+            return self.pack(A, A.size).reshape(
+                A.shape[0], -1
+            )
+
+        # Generate packed inputs
+        inputs = pack_rows(self.sign(self.adj(X)))
+
+        # Generate packed weights
+        w1 = pack_rows(self.fc1w_q)
+        w2 = pack_rows(self.fc2w_q)
+        w3 = pack_rows(self.fc3w_q)
+
+        # Generate golden outputs
+        golden1 = []
+        golden2 = []
+        golden3 = []
+
+        for x in X:
+            y1, y2, y3 = self.feed_forward_quantized(
+                x.reshape(1, 784),
+                return_stages=True
+            )
+
+            golden1.append(y1)
+            golden2.append(y2)
+            golden3.append(y3)
+
+        # Write C++ integer arrays
+        def write_array(file, name, A, dtype):
+            A = np.asarray(A)
+
+            file.write(
+                f"static const {dtype} {name}"
+                f"[{A.shape[0]}][{A.shape[1]}] = {{\n"
+            )
+
+            for row in A:
+                values = ", ".join(str(int(v)) for v in row)
+                file.write("    {" + values + "},\n")
+
+            file.write("};\n\n")
+
+        # Generate golden.h
+        with open("../hls/golden.h", "w") as file:
+
+            file.write("#ifndef GOLDEN_H\n")
+            file.write("#define GOLDEN_H\n\n")
+
+            file.write(
+                f"const int NUM_SAMPLES = {len(X)};\n\n"
+            )
+
+            write_array(file, "inputs", inputs, "unsigned int")
+
+            write_array(file, "w1", w1, "unsigned int")
+            write_array(file, "w2", w2, "unsigned int")
+            write_array(file, "w3", w3, "unsigned int")
+
+            write_array(file, "golden1", golden1, "int")
+            write_array(file, "golden2", golden2, "int")
+            write_array(file, "golden3", golden3, "int")
+
+            file.write("#endif\n")
+
+        print("Generated ../hls/golden.h")
 
 
-    def feed_forward_quantized(self, input):
+
+    def feed_forward_quantized(self, input, return_stages=False):
         """This function does BNN. Uses XNOR.
 
         :param input: MNIST sample input
@@ -290,6 +370,12 @@ class BNN_MNIST:
         final_output = (layer3_output * 2 - 64)
         A = np.array([final_output], np.int32)
 
+        if return_stages:
+            return (
+                layer1_activations.astype(np.int32),
+                layer2_activations.astype(np.int32),
+                final_output.astype(np.int32)
+            )
         return A
 
 
