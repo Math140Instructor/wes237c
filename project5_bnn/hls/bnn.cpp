@@ -8,6 +8,8 @@ void bnn(DTYPE IN[SIZE], ITYPE ys[10], ITYPE layer1[128], ITYPE layer2[64]) {
 
   // Layer 1
   for (int i = 0; i < 128; i++) {
+    
+
     int count = 0;
 
     for (int j = 0; j < 25; j++) {
@@ -28,6 +30,8 @@ void bnn(DTYPE IN[SIZE], ITYPE ys[10], ITYPE layer1[128], ITYPE layer2[64]) {
 
   // Layer 2
   for (int i = 0; i < 64; i++) {
+    
+
     int count = 0;
 
     for (int j = 0; j < 4; j++) {
@@ -45,6 +49,8 @@ void bnn(DTYPE IN[SIZE], ITYPE ys[10], ITYPE layer1[128], ITYPE layer2[64]) {
 
   // Layer 3
   for (int i = 0; i < 10; i++) {
+    
+
     int count = 0;
 
     for (int j = 0; j < 2; j++) {
