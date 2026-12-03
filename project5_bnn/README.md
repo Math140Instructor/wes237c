@@ -372,3 +372,23 @@ increased throughput by a factor of 25.73.
 
 The final design remains within the estimated
 resource capacity of the PYNQ-Z2 FPGA.
+
+## Demo
+
+The optimized BNN accelerator was successfully
+implemented and tested on the PYNQ-Z2 board using
+a Jupyter notebook.
+
+The FPGA-generated outputs were compared against
+the Python-generated golden reference outputs.
+
+| Layer | Verified Outputs | Result |
+|---|---:|---|
+| Layer 1 | 128/128 | PASS |
+| Layer 2 | 64/64 | PASS |
+| Layer 3 | 10/10 | PASS |
+| Total | 202/202 | PASS |
+
+The accelerator correctly predicted the digit 7.
+All three layers produced outputs identical to
+the software reference for the tested sample.

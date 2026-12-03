@@ -340,7 +340,11 @@ class BNN_MNIST:
             write_array(file, "golden3", golden3, "int")
 
             file.write("#endif\n")
-
+        
+        # .npz file is a compressed binary archive format created by Python's NumPy library to store multiple NumPy arrays in a single file
+        np.savez("bnn_test.npz", inputs=inputs, golden1=golden1,
+         golden2=golden2, golden3=golden3)
+        print("Generated bnn_test.npz")
         print("Generated ../hls/golden.h")
 
 
@@ -481,7 +485,9 @@ class BNN_MNIST:
 
 
 if __name__ == "__main__":
-    run_option = 3
+    import sys
+    run_option = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+    print("Run option: "+str(run_option))
     bnn = BNN_MNIST(batch_size=1)
 
     if run_option == 1:
