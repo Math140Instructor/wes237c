@@ -156,3 +156,73 @@ decreased by 95.07%, from 4,888 cycles to 241 cycles.
 | **Total** | **29** | **0** | **14,780** | **25,860** | **0** |
 | Available | 280 | 220 | 106,400 | 53,200 | 0 |
 | Utilization (%) | 10% | 0% | 13% | 48% | 0% |
+
+## Dataflow
+
+Dataflow was implemented by separating the three BNN
+layers into independent hardware stages using:
+
+    #pragma HLS INLINE off
+
+The top-level BNN function uses:
+
+    #pragma HLS DATAFLOW
+
+The packed binary activation vectors X1 and X2 serve
+as intermediate communication channels between stages.
+
+All 10 test samples passed verification, and Vitis HLS
+successfully extracted three independent dataflow processes.
+
+### Performance Estimates
+
+| Metric | Baseline | Dataflow |
+|---|---:|---:|
+| Target Clock (ns) | 10.00 | 10.00 |
+| Estimated Clock (ns) | 7.102 | 7.102 |
+| Latency (cycles) | 4,888 | 5,039 |
+| Latency (µs) | 48.880 | 50.390 |
+| Initiation Interval | 4,889 | 4,240 |
+| Throughput (kHz) | 20.45 | 23.58 |
+
+### Individual Stage Performance
+
+| Stage | Latency (cycles) | Initiation Interval |
+|---|---:|---:|
+| Layer 1 | 4,239 | 4,239 |
+| Layer 2 | 779 | 779 |
+| Layer 3 | 19 | 19 |
+
+### Utilization Estimates
+
+| Resource | Available | Baseline | Dataflow |
+|---|---:|---:|---:|
+| BRAM_18K | 280 | 9 | 9 |
+| DSP | 220 | 0 | 0 |
+| FF | 106,400 | 771 | 2,344 |
+| LUT | 53,200 | 4,341 | 4,604 |
+| URAM | 0 | 0 | 0 |
+
+### Resource Utilization (%)
+
+| Resource | Baseline | Dataflow |
+|---|---:|---:|
+| BRAM_18K | 3.21% | 3.21% |
+| DSP | 0.00% | 0.00% |
+| FF | 0.72% | 2.20% |
+| LUT | 8.16% | 8.65% |
+
+### Analysis
+
+Dataflow reduced the initiation interval by 13.27%,
+resulting in a throughput improvement of 15.31%.
+
+However, latency increased by 3.09%, and LUT utilization
+increased by 6.06% relative to the baseline.
+
+Layer 1 is the throughput bottleneck because it requires
+significantly more clock cycles than Layers 2 and 3.
+
+The trade-off is increased hardware resource utilization
+and individual inference latency in exchange for higher
+throughput through concurrent execution.
