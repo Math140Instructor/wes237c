@@ -226,3 +226,105 @@ significantly more clock cycles than Layers 2 and 3.
 The trade-off is increased hardware resource utilization
 and individual inference latency in exchange for higher
 throughput through concurrent execution.
+
+---
+## Optimize attempts 
+
+## Dataflow and Pipelining
+
+Dataflow and pipelining were combined to increase
+throughput and minimize latency.
+
+The DATAFLOW pragma enables concurrent execution
+between the three hardware stages, while the
+PIPELINE II=1 pragma enables overlapping neuron
+computations within each layer.
+
+### Performance Estimates
+
+| Metric | Baseline | Pipeline | Dataflow | Combined |
+|---|---:|---:|---:|---:|
+| Target Clock (ns) | 10.00 | 10.00 | 10.00 | 10.00 |
+| Estimated Clock (ns) | 7.102 | 7.102 | 7.102 | 7.250 |
+| Latency (cycles) | 4,888 | 241 | 5,039 | 269 |
+| Latency (µs) | 48.880 | 2.410 | 50.390 | 2.690 |
+| Initiation Interval | 4,889 | 242 | 4,240 | 165 |
+| Throughput (kHz) | 20.45 | 413.22 | 23.58 | 606.06 |
+
+### Utilization Estimates
+
+| Resource | Available | Baseline | Pipeline | Dataflow | Combined |
+|---|---:|---:|---:|---:|---:|
+| BRAM_18K | 280 | 9 | 29 | 9 | 29 |
+| DSP | 220 | 0 | 0 | 0 | 0 |
+| FF | 106,400 | 771 | 14,780 | 2,344 | 19,524 |
+| LUT | 53,200 | 4,341 | 25,860 | 4,604 | 30,188 |
+| URAM | 0 | 0 | 0 | 0 | 0 |
+
+### Individual Stage Performance
+
+| Stage | Latency (cycles) | Initiation Interval |
+|---|---:|---:|
+| Layer 1 | 164 | 164 |
+| Layer 2 | 84 | 84 |
+| Layer 3 | 17 | 10 |
+
+### Analysis
+
+Combining dataflow and pipelining reduced latency
+by 94.50% and increased throughput by a factor of
+29.63 compared to the baseline.
+
+Compared to pipelining alone, the combined implementation
+increased throughput by 46.67% while increasing latency
+by 11.62% and LUT usage by 16.74%.
+
+Layer 1 remains the throughput bottleneck.
+
+The combined implementation achieved the highest
+throughput while remaining within the estimated
+FPGA resource capacity.
+
+## Bit-Width Optimization
+
+The accumulator bit widths were reduced based on the
+maximum possible popcount value for each layer.
+
+| Layer | Maximum Count | Original Width | Optimized Width |
+|---|---:|---:|---:|
+| Layer 1 | 784 | 32 | 10 |
+| Layer 2 | 128 | 32 | 8 |
+| Layer 3 | 64 | 32 | 7 |
+
+### Performance Estimates
+
+| Metric | Original | Bit-Width Optimized |
+|---|---:|---:|
+| Target Clock (ns) | 10.00 | 10.00 |
+| Estimated Clock (ns) | 7.250 | 7.250 |
+| Latency (cycles) | 269 | 269 |
+| Latency (µs) | 2.690 | 2.690 |
+| Initiation Interval | 165 | 165 |
+| Throughput (kHz) | 606.06 | 606.06 |
+
+### Utilization Estimates
+
+| Resource | Original | Bit-Width Optimized |
+|---|---:|---:|
+| BRAM_18K | 29 | 29 |
+| DSP | 0 | 0 |
+| FF | 19,524 | 19,524 |
+| LUT | 30,188 | 30,188 |
+| URAM | 0 | 0 |
+
+### Analysis
+
+Reducing the accumulator bit widths did not improve
+latency, throughput, or overall resource utilization.
+
+This suggests that Vitis HLS already performs automatic
+bit-width optimization on the original implementation.
+
+However, explicitly specifying the minimum required
+bit widths documents the arithmetic precision required
+by each BNN layer.
