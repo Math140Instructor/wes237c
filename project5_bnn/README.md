@@ -328,3 +328,47 @@ bit-width optimization on the original implementation.
 However, explicitly specifying the minimum required
 bit widths documents the arithmetic precision required
 by each BNN layer.
+
+## AXI Interface Integration
+
+Separate AXI memory-mapped interfaces were assigned
+to the input and output arrays to prevent multiple
+DATAFLOW processes from writing through the same
+AXI interface.
+
+### Performance Estimates
+
+| Metric | Before AXI | After AXI |
+|---|---:|---:|
+| Target Clock (ns) | 10.00 | 10.00 |
+| Estimated Clock (ns) | 7.250 | 7.300 |
+| Latency (cycles) | 269 | 304 |
+| Latency (µs) | 2.690 | 3.040 |
+| Initiation Interval | 165 | 190 |
+| Throughput (kHz) | 606.06 | 526.32 |
+
+### Utilization Estimates
+
+| Resource | Before AXI | After AXI |
+|---|---:|---:|
+| BRAM_18K | 29 | 37 |
+| DSP | 0 | 0 |
+| FF | 19,524 | 22,945 |
+| LUT | 30,188 | 33,953 |
+| URAM | 0 | 0 |
+
+### Analysis
+
+Integrating the AXI interfaces increased latency
+by 13.01% and reduced estimated throughput by 13.16%.
+
+The additional AXI interfaces increased resource
+utilization but enabled communication between
+the processing system and programmable logic.
+
+Compared to the baseline implementation, the
+final design reduced latency by 93.78% and
+increased throughput by a factor of 25.73.
+
+The final design remains within the estimated
+resource capacity of the PYNQ-Z2 FPGA.
