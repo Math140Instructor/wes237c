@@ -1,0 +1,206 @@
+
+
+================================================================
+== Vitis HLS Report for 'bnn'
+================================================================
+* Date:           Sun Dec  6 15:56:13 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        bnn.comp
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.250 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+----------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline |
+    |   min   |   max   |    min   |    max   | min | max |   Type   |
+    +---------+---------+----------+----------+-----+-----+----------+
+    |      262|      262|  2.620 us|  2.620 us|  163|  163|  dataflow|
+    +---------+---------+----------+----------+-----+-----+----------+
+
+    + Detail: 
+        * Instance: 
+        +---------------------------+------------------------+---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+        |                           |                        |  Latency (cycles) |   Latency (absolute)  |  Interval |                    Pipeline                    |
+        |          Instance         |         Module         |   min   |   max   |    min    |    max    | min | max |                      Type                      |
+        +---------------------------+------------------------+---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+        |layer1_stage_U0            |layer1_stage            |      162|      162|   1.620 us|   1.620 us|  162|  162|                                              no|
+        |layer2_stage_U0            |layer2_stage            |       79|       79|   0.790 us|   0.790 us|   79|   79|                                              no|
+        |Block_entry_X2_rd_proc_U0  |Block_entry_X2_rd_proc  |        1|        1|  10.000 ns|  10.000 ns|    1|    1|                                              no|
+        |layer3_stage_U0            |layer3_stage            |       17|       17|   0.170 us|   0.170 us|   10|   10|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        +---------------------------+------------------------+---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     20|    -|
+|FIFO             |        -|    -|     198|    136|    -|
+|Instance         |       29|    -|    3617|  13282|    0|
+|Memory           |        0|    -|     256|      6|    0|
+|Multiplexer      |        -|    -|       0|     27|    -|
+|Register         |        -|    -|       3|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |       29|    0|    4074|  13471|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |       10|    0|       3|     25|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +---------------------------+------------------------+---------+----+------+-------+-----+
+    |          Instance         |         Module         | BRAM_18K| DSP|  FF  |  LUT  | URAM|
+    +---------------------------+------------------------+---------+----+------+-------+-----+
+    |Block_entry_X2_rd_proc_U0  |Block_entry_X2_rd_proc  |        0|   0|     3|     25|    0|
+    |layer1_stage_U0            |layer1_stage            |       25|   0|  2402|  10351|    0|
+    |layer2_stage_U0            |layer2_stage            |        4|   0|   720|   2012|    0|
+    |layer3_stage_U0            |layer3_stage            |        0|   0|   492|    894|    0|
+    +---------------------------+------------------------+---------+----+------+-------+-----+
+    |Total                      |                        |       29|   0|  3617|  13282|    0|
+    +---------------------------+------------------------+---------+----+------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +-------+------------------+---------+-----+----+-----+------+-----+------+-------------+
+    | Memory|      Module      | BRAM_18K|  FF | LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +-------+------------------+---------+-----+----+-----+------+-----+------+-------------+
+    |X1_U   |X1_RAM_AUTO_1R1W  |        0|  128|   4|    0|     4|   32|     1|          128|
+    |X2_U   |X2_RAM_AUTO_1R1W  |        0|  128|   2|    0|     2|   32|     1|           64|
+    +-------+------------------+---------+-----+----+-----+------+-----+------+-------------+
+    |Total  |                  |        0|  256|   6|    0|     6|   64|     2|          192|
+    +-------+------------------+---------+-----+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    +---------------------------+---------+----+----+-----+------+-----+---------+
+    |            Name           | BRAM_18K| FF | LUT| URAM| Depth| Bits| Size:D*B|
+    +---------------------------+---------+----+----+-----+------+-----+---------+
+    |X2_idx1_val_loc_channel_U  |        0|  99|   0|    -|     2|   32|       64|
+    |X2_idx_val_loc_channel_U   |        0|  99|   0|    -|     2|   32|       64|
+    +---------------------------+---------+----+----+-----+------+-----+---------+
+    |Total                      |        0| 198|   0|    0|     4|   64|      128|
+    +---------------------------+---------+----+----+-----+------+-----+---------+
+
+    * Expression: 
+    +-----------------------------------------------+----------+----+---+----+------------+------------+
+    |                 Variable Name                 | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------------------------------------+----------+----+---+----+------------+------------+
+    |ap_channel_done_X1                             |       and|   0|  0|   2|           1|           1|
+    |ap_channel_done_X2                             |       and|   0|  0|   2|           1|           1|
+    |ap_channel_done_X2_idx1_val_loc_channel        |       and|   0|  0|   2|           1|           1|
+    |ap_idle                                        |       and|   0|  0|   2|           1|           1|
+    |ap_sync_done                                   |       and|   0|  0|   2|           1|           1|
+    |layer1_stage_U0_ap_continue                    |       and|   0|  0|   2|           1|           1|
+    |layer2_stage_U0_ap_continue                    |       and|   0|  0|   2|           1|           1|
+    |ap_sync_channel_write_X1                       |        or|   0|  0|   2|           1|           1|
+    |ap_sync_channel_write_X2                       |        or|   0|  0|   2|           1|           1|
+    |ap_sync_channel_write_X2_idx1_val_loc_channel  |        or|   0|  0|   2|           1|           1|
+    +-----------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                          |          |   0|  0|  20|          10|          10|
+    +-----------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +---------------------------------------------------+----+-----------+-----+-----------+
+    |                        Name                       | LUT| Input Size| Bits| Total Bits|
+    +---------------------------------------------------+----+-----------+-----+-----------+
+    |ap_sync_reg_channel_write_X1                       |   9|          2|    1|          2|
+    |ap_sync_reg_channel_write_X2                       |   9|          2|    1|          2|
+    |ap_sync_reg_channel_write_X2_idx1_val_loc_channel  |   9|          2|    1|          2|
+    +---------------------------------------------------+----+-----------+-----+-----------+
+    |Total                                              |  27|          6|    3|          6|
+    +---------------------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------------------------------------+---+----+-----+-----------+
+    |                        Name                       | FF| LUT| Bits| Const Bits|
+    +---------------------------------------------------+---+----+-----+-----------+
+    |ap_sync_reg_channel_write_X1                       |  1|   0|    1|          0|
+    |ap_sync_reg_channel_write_X2                       |  1|   0|    1|          0|
+    |ap_sync_reg_channel_write_X2_idx1_val_loc_channel  |  1|   0|    1|          0|
+    +---------------------------------------------------+---+----+-----+-----------+
+    |Total                                              |  3|   0|    3|          0|
+    +---------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------+-----+-----+------------+--------------+--------------+
+|    RTL Ports    | Dir | Bits|  Protocol  | Source Object|    C Type    |
++-----------------+-----+-----+------------+--------------+--------------+
+|ap_clk           |   in|    1|  ap_ctrl_hs|           bnn|  return value|
+|ap_rst           |   in|    1|  ap_ctrl_hs|           bnn|  return value|
+|ap_start         |   in|    1|  ap_ctrl_hs|           bnn|  return value|
+|ap_done          |  out|    1|  ap_ctrl_hs|           bnn|  return value|
+|ap_ready         |  out|    1|  ap_ctrl_hs|           bnn|  return value|
+|ap_idle          |  out|    1|  ap_ctrl_hs|           bnn|  return value|
+|IN_r_address0    |  out|    5|   ap_memory|          IN_r|         array|
+|IN_r_ce0         |  out|    1|   ap_memory|          IN_r|         array|
+|IN_r_d0          |  out|   32|   ap_memory|          IN_r|         array|
+|IN_r_q0          |   in|   32|   ap_memory|          IN_r|         array|
+|IN_r_we0         |  out|    1|   ap_memory|          IN_r|         array|
+|IN_r_address1    |  out|    5|   ap_memory|          IN_r|         array|
+|IN_r_ce1         |  out|    1|   ap_memory|          IN_r|         array|
+|IN_r_d1          |  out|   32|   ap_memory|          IN_r|         array|
+|IN_r_q1          |   in|   32|   ap_memory|          IN_r|         array|
+|IN_r_we1         |  out|    1|   ap_memory|          IN_r|         array|
+|ys_address0      |  out|    4|   ap_memory|            ys|         array|
+|ys_ce0           |  out|    1|   ap_memory|            ys|         array|
+|ys_d0            |  out|   32|   ap_memory|            ys|         array|
+|ys_q0            |   in|   32|   ap_memory|            ys|         array|
+|ys_we0           |  out|    1|   ap_memory|            ys|         array|
+|ys_address1      |  out|    4|   ap_memory|            ys|         array|
+|ys_ce1           |  out|    1|   ap_memory|            ys|         array|
+|ys_d1            |  out|   32|   ap_memory|            ys|         array|
+|ys_q1            |   in|   32|   ap_memory|            ys|         array|
+|ys_we1           |  out|    1|   ap_memory|            ys|         array|
+|layer1_address0  |  out|    7|   ap_memory|        layer1|         array|
+|layer1_ce0       |  out|    1|   ap_memory|        layer1|         array|
+|layer1_d0        |  out|   32|   ap_memory|        layer1|         array|
+|layer1_q0        |   in|   32|   ap_memory|        layer1|         array|
+|layer1_we0       |  out|    1|   ap_memory|        layer1|         array|
+|layer1_address1  |  out|    7|   ap_memory|        layer1|         array|
+|layer1_ce1       |  out|    1|   ap_memory|        layer1|         array|
+|layer1_d1        |  out|   32|   ap_memory|        layer1|         array|
+|layer1_q1        |   in|   32|   ap_memory|        layer1|         array|
+|layer1_we1       |  out|    1|   ap_memory|        layer1|         array|
+|layer2_address0  |  out|    6|   ap_memory|        layer2|         array|
+|layer2_ce0       |  out|    1|   ap_memory|        layer2|         array|
+|layer2_d0        |  out|   32|   ap_memory|        layer2|         array|
+|layer2_q0        |   in|   32|   ap_memory|        layer2|         array|
+|layer2_we0       |  out|    1|   ap_memory|        layer2|         array|
+|layer2_address1  |  out|    6|   ap_memory|        layer2|         array|
+|layer2_ce1       |  out|    1|   ap_memory|        layer2|         array|
+|layer2_d1        |  out|   32|   ap_memory|        layer2|         array|
+|layer2_q1        |   in|   32|   ap_memory|        layer2|         array|
+|layer2_we1       |  out|    1|   ap_memory|        layer2|         array|
++-----------------+-----+-----+------------+--------------+--------------+
+
