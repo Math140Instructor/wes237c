@@ -31,5 +31,6 @@ make report
 | [Project 2: CORDIC](./project2/) |
 | [Project 3: DFT](./project3/) |
 | [Project 4: FFT](./project4/) |
+| [Project 5: BNN](./project5/) |
 
 Additional weeks will be added as the course progresses.
